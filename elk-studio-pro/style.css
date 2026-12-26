@@ -122,8 +122,11 @@ body {
 }
 
 .hero-logo {
-  width: 180px;
-  margin-bottom: 30px;
+  width: 420px;
+  max-width: 90%;
+  height: auto;
+  display: block;
+  margin: 0 auto 30px;
 }
 
 /* ================= BUTTON ================= */
