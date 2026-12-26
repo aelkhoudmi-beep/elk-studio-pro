@@ -406,4 +406,253 @@ footer {
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
+}/* Badge e note abbonamenti */
+.section-subtitle,
+.section-note {
+  max-width: 760px;
+  margin: 12px auto 24px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.section-note {
+  margin-top: 22px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.sub-badge {
+  display: inline-block;
+  margin: 10px auto 24px;
+  padding: 8px 18px;
+  border: 1px solid #d4af37;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.85);
+  color: #d4af37;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Riepilogo media stelle */
+.reviews-summary {
+  display: inline-block;
+  margin: 0 auto 22px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  background: rgba(18, 18, 18, 0.9);
+  color: #d4af37;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+/* Card recensioni e risposte */
+.no-reviews {
+  max-width: 560px;
+  margin: 0 auto;
+  grid-column: 1 / -1;
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.review-stars {
+  color: #d4af37;
+  font-size: 22px;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.review-text {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+.review-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  margin-top: auto;
+}
+
+.review-meta span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.admin-reply {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-left: 3px solid #d4af37;
+  border-radius: 0 10px 10px 0;
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.admin-reply strong {
+  display: block;
+  font-size: 12px;
+  color: #d4af37;
+  margin-bottom: 4px;
+}
+
+.admin-reply p {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Pulsante mostra altre recensioni */
+.show-more-wrap {
+  margin-top: 22px;
+  text-align: center;
+}
+
+.btn-more-reviews {
+  padding: 11px 24px;
+  border-radius: 999px;
+  border: 1px solid #d4af37;
+  background: rgba(18, 18, 18, 0.9);
+  color: #d4af37;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-more-reviews:hover {
+  background: #d4af37;
+  color: #000;
+}
+
+/* Modulo invio recensioni */
+.review-form-box {
+  max-width: 540px;
+  margin: 34px auto 0;
+  padding: 28px 24px;
+  background: rgba(18, 18, 18, 0.92);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 16px;
+}
+
+.review-form-box h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: #d4af37;
+}
+
+.review-form-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review-form-box input[type="text"],
+.review-form-box textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #111;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.review-form-box input[type="text"]:focus,
+.review-form-box textarea:focus {
+  outline: none;
+  border-color: #d4af37;
+}
+
+.review-form-box button[type="submit"] {
+  padding: 13px 20px;
+  border: none;
+  border-radius: 999px;
+  background: #d4af37;
+  color: #000;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.review-form-box button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.star-rating-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.star-rating-wrapper p {
+  margin: 0;
+  font-size: 14px;
+  color: #fff;
+}
+
+.star-rating {
+  display: flex;
+  gap: 8px;
+}
+
+.star-rating .star {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 34px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.star-rating .star.active {
+  color: #d4af37;
+  transform: scale(1.08);
+}
+
+.rating-text {
+  font-size: 13px;
+  color: #d4af37;
+}
+
+.review-feedback {
+  margin: 4px 0 0;
+  font-size: 14px;
+  min-height: 18px;
+}
+
+.review-feedback.success {
+  color: #7ee787;
+}
+
+.review-feedback.error {
+  color: #ff7b72;
+}
+
+/* Campo anti-bot nascosto */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  height: 0;
+  width: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+[hidden] {
+  display: none !important;
 }
