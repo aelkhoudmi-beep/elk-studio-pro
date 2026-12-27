@@ -18,20 +18,28 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
-  /* Riquadro unico con voci separate e NESSUN effetto hover solo per Servizi, Perché sceglierci e FAQ */
+  /* Parole evidenziate in giallo/oro in tema col sito */
+  #servizi h2 span,
+  #why h2 span,
+  #recensioni h2 span,
+  #prezzi h2 span {
+    color: #d4af37 !important;
+  }
+
+  /* Riquadro unico con voci leggermente staccate e NESSUN effetto hover solo per Servizi, Perché sceglierci e FAQ */
   #servizi .grid,
   #why .grid,
   #faq .grid {
     display: grid !important;
-    gap: 0 !important;
+    gap: 10px !important;
     width: 100% !important;
     max-width: 1050px !important;
     margin: 0 auto !important;
-    padding: 0 !important;
-    background: rgba(18, 18, 18, 0.92) !important;
-    border: 1px solid rgba(212, 175, 55, 0.28) !important;
+    padding: 12px !important;
+    background: rgba(12, 12, 12, 0.65) !important;
+    border: 1px solid rgba(212, 175, 55, 0.25) !important;
     border-radius: 16px !important;
-    overflow: hidden !important;
+    overflow: visible !important;
     box-shadow: none !important;
     box-sizing: border-box !important;
   }
@@ -48,9 +56,9 @@
   #servizi .grid .card,
   #why .grid .card,
   #faq .grid .card {
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
+    background: rgba(24, 24, 24, 0.94) !important;
+    border: 1px solid rgba(212, 175, 55, 0.16) !important;
+    border-radius: 10px !important;
     box-shadow: none !important;
     transform: none !important;
     transition: none !important;
@@ -58,7 +66,7 @@
     outline: none !important;
     cursor: default !important;
     margin: 0 !important;
-    padding: 28px 24px !important;
+    padding: 26px 22px !important;
     min-height: 0 !important;
     width: 100% !important;
     max-width: none !important;
@@ -97,26 +105,6 @@
     line-height: 1.5 !important;
   }
 
-  /* Linee interne di separazione (Desktop) */
-  #servizi .grid .card {
-    border-right: 1px solid rgba(212, 175, 55, 0.18) !important;
-  }
-  #servizi .grid .card:nth-child(3n) {
-    border-right: none !important;
-  }
-  #servizi .grid .card:nth-child(-n+3) {
-    border-bottom: 1px solid rgba(212, 175, 55, 0.18) !important;
-  }
-
-  #why .grid .card:nth-child(odd),
-  #faq .grid .card:nth-child(odd) {
-    border-right: 1px solid rgba(212, 175, 55, 0.18) !important;
-  }
-  #why .grid .card:nth-child(-n+2),
-  #faq .grid .card:nth-child(-n+4) {
-    border-bottom: 1px solid rgba(212, 175, 55, 0.18) !important;
-  }
-
   /* Blocca qualsiasi movimento, luce o ombra al passaggio del mouse */
   #servizi .grid .card:hover,
   #servizi .grid .card:focus,
@@ -127,8 +115,8 @@
   #faq .grid .card:hover,
   #faq .grid .card:focus,
   #faq .grid .card:active {
-    background: transparent !important;
-    border-color: rgba(212, 175, 55, 0.18) !important;
+    background: rgba(24, 24, 24, 0.94) !important;
+    border-color: rgba(212, 175, 55, 0.16) !important;
     box-shadow: none !important;
     transform: none !important;
     filter: none !important;
@@ -145,41 +133,53 @@
     display: none !important;
   }
 
+  /* Titoli metallizzati dei piani: leggermente più grandi e spessi */
+  #prezzi .price .tier-title {
+    display: inline-block !important;
+    font-size: 1.18em !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.3px !important;
+    line-height: 1.25 !important;
+    margin-bottom: 6px !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+  }
+
+  #prezzi .price .tier-copper {
+    background-image: linear-gradient(135deg, #8b4a2b 0%, #c87544 25%, #f0b386 50%, #b86435 75%, #7a3e20 100%) !important;
+  }
+
+  #prezzi .price .tier-silver {
+    background-image: linear-gradient(135deg, #7d838a 0%, #c4cbd1 25%, #ffffff 50%, #a5adb5 75%, #6e747a 100%) !important;
+  }
+
+  #prezzi .price .tier-gold {
+    background-image: linear-gradient(135deg, #8c6b17 0%, #d4af37 28%, #fff1a8 52%, #c99a24 76%, #7d5d10 100%) !important;
+  }
+
   /* Tablet: Servizi su 2 colonne */
   @media (max-width: 900px) {
     #servizi .grid {
       grid-template-columns: repeat(2, 1fr) !important;
     }
-    #servizi .grid .card:nth-child(n) {
-      border-right: none !important;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.18) !important;
-    }
-    #servizi .grid .card:nth-child(odd) {
-      border-right: 1px solid rgba(212, 175, 55, 0.18) !important;
-    }
-    #servizi .grid .card:nth-child(n+5) {
-      border-bottom: none !important;
-    }
   }
 
-  /* Telefono: 1 colonna con righe separate dentro lo stesso riquadro */
+  /* Telefono: 1 colonna con schede leggermente staccate dentro lo stesso riquadro */
   @media (max-width: 640px) {
     #servizi .grid,
     #why .grid,
     #faq .grid {
       grid-template-columns: 1fr !important;
+      padding: 10px !important;
+      gap: 8px !important;
     }
-    #servizi .grid .card:nth-child(n),
-    #why .grid .card:nth-child(n),
-    #faq .grid .card:nth-child(n) {
-      border-right: none !important;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.18) !important;
+    #servizi .grid .card,
+    #why .grid .card,
+    #faq .grid .card {
       padding: 20px 18px !important;
-    }
-    #servizi .grid .card:last-child,
-    #why .grid .card:last-child,
-    #faq .grid .card:last-child {
-      border-bottom: none !important;
     }
   }
 </style>
@@ -247,7 +247,7 @@
 
 <!-- WHY -->
 <section id="why" class="why">
-    <h2>Perché scegliere Qudmi Agency?</h2>
+    <h2>Perché scegliere <span>Qudmi Agency</span>?</h2>
     <div class="grid">
         <div class="card">🎯 Specializzati in ristoranti e attività locali di Verona</div>
         <div class="card">⚡ Siti, QR code, social e video in un solo team</div>
@@ -258,7 +258,7 @@
 
 <!-- RECENSIONI CLIENTI -->
 <section id="recensioni" class="testimonials">
-    <h2>Cosa dicono i nostri clienti</h2>
+    <h2>Cosa dicono i <span>nostri clienti</span></h2>
 
     <div id="reviewsSummary" class="reviews-summary" hidden></div>
 
@@ -302,14 +302,14 @@
 
 <!-- PREZZI -->
 <section id="prezzi" class="pricing">
-    <h2>Piani Tariffari</h2>
+    <h2>Piani <span>Tariffari</span></h2>
     <p class="section-subtitle">
         Abbonamenti mensili senza vincoli dedicati a <strong>gestione social, video strategici e campagne Ads</strong>: disdici quando vuoi.
     </p>
     <div class="grid">
-        <a href="base.html" class="price">Base €399/mese<br><span>8 Video strategici + Gestione Social • Disdici quando vuoi</span></a>
-        <a href="pro.html" class="price">Pro €699/mese<br><span>12 Video + Strategia Avanzata • Disdici quando vuoi</span></a>
-        <a href="premium.html" class="price">Premium €999/mese<br><span>Video Illimitati + Ads + Social • Disdici quando vuoi</span></a>
+        <a href="base.html" class="price"><strong class="tier-title tier-copper">Base €399/mese</strong><br><span>8 Video strategici + Gestione Social • Disdici quando vuoi</span></a>
+        <a href="pro.html" class="price"><strong class="tier-title tier-silver">Pro €699/mese</strong><br><span>12 Video + Strategia Avanzata • Disdici quando vuoi</span></a>
+        <a href="premium.html" class="price"><strong class="tier-title tier-gold">Premium €999/mese</strong><br><span>Video Illimitati + Ads + Social • Disdici quando vuoi</span></a>
     </div>
     <p class="section-note">
         Per siti web, app con QR code, menù digitali e sistemi di prenotazione prepariamo un preventivo su misura.
