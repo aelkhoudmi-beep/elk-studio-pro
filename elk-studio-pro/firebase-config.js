@@ -18,14 +18,13 @@ import {
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-// Sostituisci questi valori con quelli che ti fornirà Firebase Console
 const firebaseConfig = {
-  apiKey: "INSERISCI_API_KEY",
-  authDomain: "INSERISCI_AUTH_DOMAIN",
-  projectId: "INSERISCI_PROJECT_ID",
-  storageBucket: "INSERISCI_STORAGE_BUCKET",
-  messagingSenderId: "INSERISCI_MESSAGING_SENDER_ID",
-  appId: "INSERISCI_APP_ID"
+  apiKey: "AIzaSyBcxtHufzs0JevYNzV36iDalEqkai8AVHA",
+  authDomain: "qudmi-agency.firebaseapp.com",
+  projectId: "qudmi-agency",
+  storageBucket: "qudmi-agency.firebasestorage.app",
+  messagingSenderId: "937543375930",
+  appId: "1:937543375930:web:3fbf543bfa61ef7945a903"
 };
 
 export const isFirebaseConfigured =
