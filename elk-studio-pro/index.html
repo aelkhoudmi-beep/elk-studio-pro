@@ -31,8 +31,8 @@
 
     <ul id="navMenu" class="nav-menu">
       <li><a href="#home" class="active">Home</a></li>
-      <li><a href="#servizi">Servizi</a></li>
       <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#servizi">Servizi</a></li>
       <li><a href="#prezzi">Prezzi</a></li>
       <li><a href="#contact">Contatti</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -54,6 +54,15 @@
        Prenota una consulenza gratuita su WhatsApp
     </a>
     <p class="urgent">⚠️ Accettiamo solo 3 nuovi clienti al mese per garantire qualità.</p>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="portfolio">
+    <h2>Portfolio</h2>
+    <div class="grid">
+        <a href="video.html" class="card link">🎥 Guarda i nostri Video</a>
+        <a href="social.html" class="card link">📲 Guarda i nostri Social</a>
+    </div>
 </section>
 
 <!-- SERVIZI -->
@@ -124,15 +133,6 @@
     </div>
 </section>
 
-<!-- PORTFOLIO -->
-<section id="portfolio" class="portfolio">
-    <h2>Portfolio</h2>
-    <div class="grid">
-        <a href="video.html" class="card link">🎥 Guarda i nostri Video</a>
-        <a href="social.html" class="card link">📲 Guarda i nostri Social</a>
-    </div>
-</section>
-
 <!-- PREZZI -->
 <section id="prezzi" class="pricing">
     <h2>Piani Tariffari</h2>
@@ -157,14 +157,15 @@
         <input type="email" name="email" placeholder="Email" required>
         <input type="text" name="phone" placeholder="Telefono" required>
         <textarea name="message" placeholder="Descrivi la tua attività"></textarea>
+
+        <label style="display:flex; align-items:center; justify-content:center; gap:10px; font-size:13px; color:white; cursor:pointer; text-align:left; margin:8px 0; line-height:1.4;">
+            <input type="checkbox" name="privacy" value="Accettata" required
+                   style="width:18px !important; height:18px !important; min-width:18px !important; margin:0 !important; padding:0 !important; accent-color:#d4af37; cursor:pointer; flex-shrink:0;">
+            <span>Inviando il modulo, dichiari di aver letto la <a href="privacy.html" target="_blank" rel="noopener" style="color:#d4af37;">Privacy Policy</a>.</span>
+        </label>
+
         <button type="submit">Invia richiesta</button>
     </form>
-    <p style="font-size:13px; text-align:center; color:white;">
-      Inviando il modulo, dichiari di aver letto la
-      <a href="privacy.html" target="_blank" style="color:#d4af37;">
-        Privacy Policy
-      </a>.
-    </p>
 </section>
 
 <!-- LEAD MAGNET -->

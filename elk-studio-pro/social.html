@@ -1,41 +1,150 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>I Nostri Social | Qudmi Agency Verona</title>
-    <meta name="description" content="Scopri il portfolio social di Qudmi Agency a Verona: gestione e crescita di profili Instagram e TikTok per attività locali, ristorazione e settore beauty.">
-    <link rel="canonical" href="https://elkstudiomarketing.com/social.html">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Nostri Social | Qudmi Agency</title>
+<meta name="description" content="Segui Qudmi Agency su Instagram, LinkedIn, Facebook e TikTok.">
+<link rel="stylesheet" href="style.css">
+<style>
+  .social-page-wrap {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 90px 20px 60px;
+    text-align: center;
+  }
+
+  .social-page-wrap h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    color: #d4af37;
+    margin-bottom: 36px;
+  }
+
+  .social-links-list {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .social-item {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 18px !important;
+    width: 100%;
+    padding: 18px 24px;
+    background: rgba(18, 18, 18, 0.92);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 14px;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 19px;
+    font-weight: 600;
+    box-sizing: border-box;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .social-item:hover {
+    transform: translateY(-2px);
+    border-color: #d4af37;
+    background: rgba(28, 28, 28, 0.98);
+  }
+
+  .social-item svg {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    flex-shrink: 0;
+    display: block;
+  }
+
+  .social-item span {
+    line-height: 1;
+    letter-spacing: 0.3px;
+  }
+
+  .social-back-footer {
+    background: #000000;
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .social-back-footer a {
+    color: #d4af37;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+  }
+</style>
 </head>
-<body>
 
-<section class="hero">
-    <h1>I Nostri Social</h1>
-    <p>Gestione e crescita profili per attività locali.</p>
-</section>
+<body class="bg-sfondo4">
 
-<section class="services">
-    <div class="grid">
+<main class="social-page-wrap">
+  <h1>I Nostri Social</h1>
 
-        <div class="card">
-            <img src="social1.jpg" width="100%" alt="Profilo Instagram settore ristorazione - Qudmi Agency Verona">
-            <p>Profilo Instagram - Settore Ristorazione</p>
-        </div>
+  <div class="social-links-list">
 
-        <div class="card">
-            <img src="social2.jpg" width="100%" alt="Profilo TikTok settore beauty - Qudmi Agency Verona">
-            <p>Profilo TikTok - Settore Beauty</p>
-        </div>
-
-    </div>
-</section>
-
-<footer>
-    <a href="index.html" style="color:white;text-decoration:none;">
-        ← Torna alla Home
+    <!-- 1. INSTAGRAM -->
+    <a href="https://www.instagram.com/TUO_PROFILO/" target="_blank" rel="noopener noreferrer" class="social-item">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="ig-grad" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#feda75"/>
+            <stop offset="25%" stop-color="#fa7e1e"/>
+            <stop offset="50%" stop-color="#d62976"/>
+            <stop offset="75%" stop-color="#962fbf"/>
+            <stop offset="100%" stop-color="#4f5bd5"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="20" height="20" rx="5.5" stroke="url(#ig-grad)" stroke-width="2.2"/>
+        <circle cx="12" cy="12" r="4.5" stroke="url(#ig-grad)" stroke-width="2.2"/>
+        <circle cx="17.5" cy="6.5" r="1.2" fill="url(#ig-grad)"/>
+      </svg>
+      <span>Instagram</span>
     </a>
+
+    <!-- 2. LINKEDIN -->
+    <a href="https://www.linkedin.com/in/TUO_PROFILO/" target="_blank" rel="noopener noreferrer" class="social-item">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="3.5" fill="#0A66C2"/>
+        <path fill="#ffffff" d="M7.5 9.8h2.2V17H7.5V9.8zm1.1-3.4a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zM11.3 9.8h2.1v1h.03c.3-.56 1.02-1.16 2.1-1.16 2.24 0 2.66 1.47 2.66 3.39V17H16v-3.52c0-.84-.02-1.92-1.17-1.92-1.17 0-1.35.91-1.35 1.86V17h-2.18V9.8z"/>
+      </svg>
+      <span>LinkedIn</span>
+    </a>
+
+    <!-- 3. FACEBOOK -->
+    <a href="https://www.facebook.com/TUO_PROFILO/" target="_blank" rel="noopener noreferrer" class="social-item">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10.5" fill="#1877F2"/>
+        <path fill="#ffffff" d="M13.5 19.5v-6.8h2.28l.34-2.65H13.5V8.36c0-.77.21-1.29 1.31-1.29h1.4V4.7c-.24-.03-1.08-.1-2.05-.1-2.03 0-3.42 1.24-3.42 3.51v1.94H8.45v2.65h2.29v6.8h2.76z"/>
+      </svg>
+      <span>Facebook</span>
+    </a>
+
+    <!-- 4. TIKTOK -->
+    <a href="https://www.tiktok.com/@TUO_PROFILO" target="_blank" rel="noopener noreferrer" class="social-item">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="4.5" fill="#000000" stroke="#333333" stroke-width="1"/>
+        <path fill="#25F4EE" d="M16.1 8.3c-1.1-.7-1.8-1.8-1.9-3.1h-2.1v9.5a2 2 0 1 1-1.4-1.9V10.6a4.1 4.1 0 1 0 3.5 4.1V9.9a5.8 5.8 0 0 0 3.4 1.1V8.9c-.5 0-1-.2-1.5-.6z" transform="translate(-0.5,-0.3)"/>
+        <path fill="#FE2C55" d="M16.1 8.3c-1.1-.7-1.8-1.8-1.9-3.1h-2.1v9.5a2 2 0 1 1-1.4-1.9V10.6a4.1 4.1 0 1 0 3.5 4.1V9.9a5.8 5.8 0 0 0 3.4 1.1V8.9c-.5 0-1-.2-1.5-.6z" transform="translate(0.5,0.3)"/>
+        <path fill="#FFFFFF" d="M16.1 8.3c-1.1-.7-1.8-1.8-1.9-3.1h-2.1v9.5a2 2 0 1 1-1.4-1.9V10.6a4.1 4.1 0 1 0 3.5 4.1V9.9a5.8 5.8 0 0 0 3.4 1.1V8.9c-.5 0-1-.2-1.5-.6z"/>
+      </svg>
+      <span>TikTok</span>
+    </a>
+
+  </div>
+</main>
+
+<footer class="social-back-footer">
+  <a href="index.html">← Torna alla Home</a>
 </footer>
-<script src="script.js"></script>
+
 </body>
 </html>
