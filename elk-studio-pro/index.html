@@ -18,6 +18,25 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
+  /* Più spazio tra la barra in alto, il titolo e il riquadro sotto */
+  #portfolio,
+  #servizi,
+  #why,
+  #recensioni,
+  #prezzi,
+  #contact,
+  #faq {
+    scroll-margin-top: 95px !important;
+  }
+
+  #portfolio h2,
+  #servizi h2,
+  #why h2,
+  #faq h2 {
+    margin-top: 12px !important;
+    margin-bottom: 38px !important;
+  }
+
   /* Parole evidenziate in giallo/oro in tema col sito */
   #servizi h2 span,
   #why h2 span,
@@ -31,6 +50,7 @@
   #why .grid,
   #faq .grid {
     display: grid !important;
+    align-items: stretch !important;
     gap: 10px !important;
     width: 100% !important;
     max-width: 1050px !important;
@@ -68,6 +88,7 @@
     margin: 0 !important;
     padding: 26px 22px !important;
     min-height: 0 !important;
+    height: 100% !important;
     width: 100% !important;
     max-width: none !important;
     box-sizing: border-box !important;
@@ -133,31 +154,193 @@
     display: none !important;
   }
 
-  /* Titoli metallizzati dei piani: leggermente più grandi e spessi */
+  /* Schede piani con fascia di luce Rame / Argento / Oro al passaggio del mouse */
+  #prezzi .price {
+    position: relative !important;
+    overflow: hidden !important;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+  }
+
+  #prezzi .price::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: -130% !important;
+    width: 90% !important;
+    height: 100% !important;
+    transform: skewX(-22deg) !important;
+    pointer-events: none !important;
+    transition: none !important;
+    z-index: 2 !important;
+  }
+
+  #prezzi .price::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  #prezzi .price:hover {
+    transform: translateY(-4px) !important;
+  }
+
+  #prezzi .price:hover::before {
+    left: 140% !important;
+    transition: left 0.75s ease !important;
+  }
+
+  #prezzi .price-base {
+    border-color: rgba(205, 127, 74, 0.35) !important;
+  }
+  #prezzi .price-base::before {
+    background: linear-gradient(90deg, transparent 0%, rgba(196, 114, 58, 0.22) 30%, rgba(248, 212, 178, 0.52) 50%, rgba(196, 114, 58, 0.22) 70%, transparent 100%) !important;
+  }
+  #prezzi .price-base:hover {
+    border-color: #e59b62 !important;
+    box-shadow: 0 12px 30px rgba(205, 127, 74, 0.32), 0 0 18px rgba(232, 184, 140, 0.22) !important;
+  }
+
+  #prezzi .price-pro {
+    border-color: rgba(196, 203, 209, 0.35) !important;
+  }
+  #prezzi .price-pro::before {
+    background: linear-gradient(90deg, transparent 0%, rgba(185, 193, 201, 0.22) 30%, rgba(255, 255, 255, 0.58) 50%, rgba(185, 193, 201, 0.22) 70%, transparent 100%) !important;
+  }
+  #prezzi .price-pro:hover {
+    border-color: #e3e6ea !important;
+    box-shadow: 0 12px 30px rgba(200, 208, 216, 0.32), 0 0 18px rgba(255, 255, 255, 0.2) !important;
+  }
+
+  #prezzi .price-premium {
+    border-color: rgba(212, 175, 55, 0.38) !important;
+  }
+  #prezzi .price-premium::before {
+    background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.24) 30%, rgba(255, 243, 176, 0.56) 50%, rgba(212, 175, 55, 0.24) 70%, transparent 100%) !important;
+  }
+  #prezzi .price-premium:hover {
+    border-color: #f0cf5b !important;
+    box-shadow: 0 12px 30px rgba(212, 175, 55, 0.35), 0 0 18px rgba(255, 240, 166, 0.24) !important;
+  }
+
+  /* Titoli in stile metallo spazzolato con numeri ed € bianchi */
   #prezzi .price .tier-title {
     display: inline-block !important;
-    font-size: 1.18em !important;
+    font-size: 1.2em !important;
     font-weight: 800 !important;
     letter-spacing: 0.3px !important;
     line-height: 1.25 !important;
     margin-bottom: 6px !important;
+    position: relative !important;
+    z-index: 1 !important;
+  }
+
+  #prezzi .price .tier-title .metal-text,
+  #prezzi .price .tier-title .tier-price {
+    display: inline !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: inherit !important;
+  }
+
+  #prezzi .price .tier-title .tier-price {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: none !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7) !important;
+  }
+
+  #prezzi .price .tier-title .metal-text {
+    background-size: 100% 100% !important;
     -webkit-background-clip: text !important;
     background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     color: transparent !important;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7)) brightness(1.06) contrast(1.06);
   }
 
-  #prezzi .price .tier-copper {
-    background-image: linear-gradient(135deg, #8b4a2b 0%, #c87544 25%, #f0b386 50%, #b86435 75%, #7a3e20 100%) !important;
+  .metal-copper {
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 240, 224, 0.16) 0px,
+        rgba(255, 240, 224, 0.16) 1px,
+        rgba(70, 32, 8, 0.14) 1px,
+        rgba(70, 32, 8, 0.14) 2px,
+        transparent 2px,
+        transparent 3px
+      ),
+      linear-gradient(
+        105deg,
+        #7c431c 0%,
+        #c07843 18%,
+        #f2c394 36%,
+        #fbe3c8 48%,
+        #cb8148 62%,
+        #8b4c21 79%,
+        #e2aa78 100%
+      ) !important;
   }
 
-  #prezzi .price .tier-silver {
-    background-image: linear-gradient(135deg, #7d838a 0%, #c4cbd1 25%, #ffffff 50%, #a5adb5 75%, #6e747a 100%) !important;
+  .metal-silver {
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.2) 0px,
+        rgba(255, 255, 255, 0.2) 1px,
+        rgba(45, 50, 56, 0.14) 1px,
+        rgba(45, 50, 56, 0.14) 2px,
+        transparent 2px,
+        transparent 3px
+      ),
+      linear-gradient(
+        105deg,
+        #686e75 0%,
+        #b4bbc2 18%,
+        #eceff2 36%,
+        #ffffff 50%,
+        #bfc6cd 64%,
+        #777e85 80%,
+        #dde1e6 100%
+      ) !important;
   }
 
-  #prezzi .price .tier-gold {
-    background-image: linear-gradient(135deg, #8c6b17 0%, #d4af37 28%, #fff1a8 52%, #c99a24 76%, #7d5d10 100%) !important;
+  .metal-gold {
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 250, 215, 0.18) 0px,
+        rgba(255, 250, 215, 0.18) 1px,
+        rgba(88, 66, 8, 0.14) 1px,
+        rgba(88, 66, 8, 0.14) 2px,
+        transparent 2px,
+        transparent 3px
+      ),
+      linear-gradient(
+        105deg,
+        #8a6a12 0%,
+        #cca32d 18%,
+        #f2db78 36%,
+        #fff5bc 50%,
+        #d4af37 64%,
+        #967418 80%,
+        #ebd06c 100%
+      ) !important;
+  }
+
+  /* Nota preventivo più grande e leggibile */
+  #prezzi .section-note {
+    font-size: 18px !important;
+    line-height: 1.55 !important;
+    color: #f3f3f3 !important;
+    font-weight: 500 !important;
+    max-width: 820px !important;
+    margin: 26px auto 0 !important;
+    padding: 14px 20px !important;
+    background: rgba(15, 15, 15, 0.72) !important;
+    border: 1px solid rgba(212, 175, 55, 0.28) !important;
+    border-radius: 12px !important;
+    box-sizing: border-box !important;
   }
 
   /* Tablet: Servizi su 2 colonne */
@@ -169,6 +352,12 @@
 
   /* Telefono: 1 colonna con schede leggermente staccate dentro lo stesso riquadro */
   @media (max-width: 640px) {
+    #portfolio h2,
+    #servizi h2,
+    #why h2,
+    #faq h2 {
+      margin-bottom: 28px !important;
+    }
     #servizi .grid,
     #why .grid,
     #faq .grid {
@@ -180,6 +369,10 @@
     #why .grid .card,
     #faq .grid .card {
       padding: 20px 18px !important;
+    }
+    #prezzi .section-note {
+      font-size: 16px !important;
+      padding: 12px 16px !important;
     }
   }
 </style>
@@ -307,9 +500,18 @@
         Abbonamenti mensili senza vincoli dedicati a <strong>gestione social, video strategici e campagne Ads</strong>: disdici quando vuoi.
     </p>
     <div class="grid">
-        <a href="base.html" class="price"><strong class="tier-title tier-copper">Base €399/mese</strong><br><span>8 Video strategici + Gestione Social • Disdici quando vuoi</span></a>
-        <a href="pro.html" class="price"><strong class="tier-title tier-silver">Pro €699/mese</strong><br><span>12 Video + Strategia Avanzata • Disdici quando vuoi</span></a>
-        <a href="premium.html" class="price"><strong class="tier-title tier-gold">Premium €999/mese</strong><br><span>Video Illimitati + Ads + Social • Disdici quando vuoi</span></a>
+        <a href="base.html" class="price price-base">
+            <strong class="tier-title"><span class="metal-text metal-copper">Base</span> <span class="tier-price">€399</span><span class="metal-text metal-copper">/mese</span></strong><br>
+            <span>8 Video strategici + Gestione Social • Disdici quando vuoi</span>
+        </a>
+        <a href="pro.html" class="price price-pro">
+            <strong class="tier-title"><span class="metal-text metal-silver">Pro</span> <span class="tier-price">€699</span><span class="metal-text metal-silver">/mese</span></strong><br>
+            <span>12 Video + Strategia Avanzata • Disdici quando vuoi</span>
+        </a>
+        <a href="premium.html" class="price price-premium">
+            <strong class="tier-title"><span class="metal-text metal-gold">Premium</span> <span class="tier-price">€999</span><span class="metal-text metal-gold">/mese</span></strong><br>
+            <span>Video Illimitati + Ads + Social • Disdici quando vuoi</span>
+        </a>
     </div>
     <p class="section-note">
         Per siti web, app con QR code, menù digitali e sistemi di prenotazione prepariamo un preventivo su misura.
