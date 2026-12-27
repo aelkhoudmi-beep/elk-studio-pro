@@ -68,6 +68,21 @@
     margin: 0 auto;
   }
 
+  /* Etichetta "Più scelto" coordinata in argento */
+  .pkg-chosen-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    margin-bottom: 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: #101418;
+    background: linear-gradient(105deg, #8792a0 0%, #d2dbe5 48%, #929eac 100%);
+    box-shadow: 0 4px 16px rgba(140, 156, 174, 0.38);
+  }
+
   .pkg-hero h1 {
     font-size: clamp(30px, 5vw, 48px) !important;
     font-weight: 800 !important;
@@ -79,13 +94,13 @@
   .pkg-subtitle {
     font-size: 18px;
     line-height: 1.6;
-    color: #ececec;
+    color: #ffffff;
     max-width: 720px;
     margin: 0 auto;
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
   }
 
-  /* Titolo in metallo spazzolato con numeri e simboli bianchi */
+  /* Titolo in argento spazzolato più marcato con numeri e simboli bianchi */
   h1 .metal-text {
     display: inline-block !important;
     background-size: 100% 100% !important;
@@ -93,7 +108,7 @@
     background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     color: transparent !important;
-    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.75)) brightness(1.06) contrast(1.06) !important;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.85)) contrast(1.15) saturate(1.1) !important;
   }
 
   h1 .tier-price {
@@ -108,22 +123,23 @@
     background-image:
       repeating-linear-gradient(
         0deg,
-        rgba(255, 255, 255, 0.2) 0px,
-        rgba(255, 255, 255, 0.2) 1px,
-        rgba(45, 50, 56, 0.14) 1px,
-        rgba(45, 50, 56, 0.14) 2px,
+        rgba(228, 236, 245, 0.15) 0px,
+        rgba(228, 236, 245, 0.15) 1px,
+        rgba(34, 41, 50, 0.24) 1px,
+        rgba(34, 41, 50, 0.24) 2px,
         transparent 2px,
         transparent 3px
       ),
       linear-gradient(
         105deg,
-        #686e75 0%,
-        #b4bbc2 18%,
-        #eceff2 36%,
-        #ffffff 50%,
-        #bfc6cd 64%,
-        #777e85 80%,
-        #dde1e6 100%
+        #6e7885 0%,
+        #a9b3bf 17%,
+        #cdd5de 30%,
+        #75808e 44%,
+        #dae1e9 56%,
+        #96a1ae 70%,
+        #68727f 84%,
+        #b8c2cd 100%
       );
   }
 
@@ -223,7 +239,7 @@
   .package-note {
     font-size: 18px !important;
     line-height: 1.65 !important;
-    color: #f5f5f5 !important;
+    color: #ffffff !important;
     opacity: 1 !important;
     font-weight: 500 !important;
     letter-spacing: 0.15px !important;
@@ -239,7 +255,7 @@
     box-sizing: border-box !important;
   }
 
-  /* Pulsante CTA coordinato (argento) */
+  /* Pulsante CTA coordinato (argento metallico) */
   .pkg-cta-wrap {
     margin-top: 34px;
     display: flex;
@@ -255,15 +271,15 @@
     font-size: 16px;
     font-weight: 700;
     text-decoration: none !important;
-    color: #111316 !important;
-    background: linear-gradient(105deg, #aeb5bd 0%, #f5f7f9 48%, #c0c6cd 100%);
-    box-shadow: 0 8px 22px rgba(200, 208, 216, 0.28);
+    color: #101418 !important;
+    background: linear-gradient(105deg, #8792a0 0%, #d2dbe5 48%, #929eac 100%);
+    box-shadow: 0 8px 22px rgba(140, 156, 174, 0.32);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
   .pkg-cta:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(220, 226, 232, 0.4);
+    box-shadow: 0 12px 28px rgba(164, 178, 194, 0.44);
   }
 
   .pkg-home-link {
@@ -329,6 +345,7 @@
 
 <main>
   <section class="pkg-hero">
+    <span class="pkg-chosen-badge">★ Più scelto</span>
     <h1><span class="metal-text metal-silver">Pacchetto Pro</span> <span class="tier-price">€699/</span><span class="metal-text metal-silver">mese</span></h1>
     <p class="pkg-subtitle">Abbonamento mensile senza vincoli (disdici quando vuoi) per attività locali che vogliono dominare la propria zona e accelerare la crescita.</p>
   </section>

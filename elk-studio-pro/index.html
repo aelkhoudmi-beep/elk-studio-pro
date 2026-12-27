@@ -154,10 +154,19 @@
     display: none !important;
   }
 
-  /* Schede piani con fascia di luce Rame / Argento / Oro al passaggio del mouse */
+  /* Schede piani allineate con fascia di luce Rame / Argento / Oro al passaggio del mouse */
+  #prezzi .grid {
+    align-items: stretch !important;
+  }
+
   #prezzi .price {
     position: relative !important;
     overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
   }
 
@@ -200,14 +209,14 @@
   }
 
   #prezzi .price-pro {
-    border-color: rgba(196, 203, 209, 0.35) !important;
+    border-color: rgba(154, 168, 184, 0.55) !important;
   }
   #prezzi .price-pro::before {
-    background: linear-gradient(90deg, transparent 0%, rgba(185, 193, 201, 0.22) 30%, rgba(255, 255, 255, 0.58) 50%, rgba(185, 193, 201, 0.22) 70%, transparent 100%) !important;
+    background: linear-gradient(90deg, transparent 0%, rgba(132, 145, 162, 0.28) 28%, rgba(214, 224, 236, 0.52) 50%, rgba(132, 145, 162, 0.28) 72%, transparent 100%) !important;
   }
   #prezzi .price-pro:hover {
-    border-color: #e3e6ea !important;
-    box-shadow: 0 12px 30px rgba(200, 208, 216, 0.32), 0 0 18px rgba(255, 255, 255, 0.2) !important;
+    border-color: #b8c4d2 !important;
+    box-shadow: 0 12px 30px rgba(140, 156, 174, 0.38), 0 0 18px rgba(192, 204, 218, 0.24) !important;
   }
 
   #prezzi .price-premium {
@@ -221,6 +230,36 @@
     box-shadow: 0 12px 30px rgba(212, 175, 55, 0.35), 0 0 18px rgba(255, 240, 166, 0.24) !important;
   }
 
+  /* Etichetta "Più scelto" sul piano Pro */
+  #prezzi .price .most-chosen-badge {
+    display: inline-block !important;
+    padding: 4px 14px !important;
+    margin: 0 0 2px !important;
+    border-radius: 999px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.6px !important;
+    text-transform: uppercase !important;
+    color: #101418 !important;
+    -webkit-text-fill-color: #101418 !important;
+    background: linear-gradient(105deg, #8792a0 0%, #d2dbe5 48%, #929eac 100%) !important;
+    box-shadow: 0 2px 10px rgba(140, 156, 174, 0.35) !important;
+    line-height: 1.3 !important;
+    position: relative !important;
+    z-index: 1 !important;
+  }
+
+  /* Scritte più piccole sotto i titoli dei piani completamente bianche */
+  #prezzi .price .price-desc,
+  #prezzi .price > span:not(.most-chosen-badge) {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+    position: relative !important;
+    z-index: 1 !important;
+  }
+
   /* Titoli interi (inclusi numeri ed €) in stile metallo spazzolato */
   #prezzi .price .tier-title {
     display: inline-block !important;
@@ -228,7 +267,7 @@
     font-weight: 800 !important;
     letter-spacing: 0.3px !important;
     line-height: 1.25 !important;
-    margin-bottom: 6px !important;
+    margin: 0 !important;
     position: relative !important;
     z-index: 1 !important;
   }
@@ -271,27 +310,31 @@
       ) !important;
   }
 
+  /* Argento spazzolato più marcato (effetto acciaio/argento vero, non bianco) */
+  #prezzi .price .tier-title .metal-text.metal-silver,
   .metal-silver {
     background-image:
       repeating-linear-gradient(
         0deg,
-        rgba(255, 255, 255, 0.2) 0px,
-        rgba(255, 255, 255, 0.2) 1px,
-        rgba(45, 50, 56, 0.14) 1px,
-        rgba(45, 50, 56, 0.14) 2px,
+        rgba(228, 236, 245, 0.15) 0px,
+        rgba(228, 236, 245, 0.15) 1px,
+        rgba(34, 41, 50, 0.24) 1px,
+        rgba(34, 41, 50, 0.24) 2px,
         transparent 2px,
         transparent 3px
       ),
       linear-gradient(
         105deg,
-        #686e75 0%,
-        #b4bbc2 18%,
-        #eceff2 36%,
-        #ffffff 50%,
-        #bfc6cd 64%,
-        #777e85 80%,
-        #dde1e6 100%
+        #6e7885 0%,
+        #a9b3bf 17%,
+        #cdd5de 30%,
+        #75808e 44%,
+        #dae1e9 56%,
+        #96a1ae 70%,
+        #68727f 84%,
+        #b8c2cd 100%
       ) !important;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85)) contrast(1.15) saturate(1.1) !important;
   }
 
   .metal-gold {
@@ -495,16 +538,17 @@
     </p>
     <div class="grid">
         <a href="base.html" class="price price-base">
-            <strong class="tier-title"><span class="metal-text metal-copper">Base €399/mese</span></strong><br>
-            <span>8 Video strategici + Gestione Social • Disdici quando vuoi</span>
+            <strong class="tier-title"><span class="metal-text metal-copper">Base €399/mese</span></strong>
+            <span class="price-desc">8 Video strategici + Gestione Social • Disdici quando vuoi</span>
         </a>
         <a href="pro.html" class="price price-pro">
-            <strong class="tier-title"><span class="metal-text metal-silver">Pro €699/mese</span></strong><br>
-            <span>12 Video + Strategia Avanzata • Disdici quando vuoi</span>
+            <span class="most-chosen-badge">★ Più scelto</span>
+            <strong class="tier-title"><span class="metal-text metal-silver">Pro €699/mese</span></strong>
+            <span class="price-desc">12 Video + Strategia Avanzata • Disdici quando vuoi</span>
         </a>
         <a href="premium.html" class="price price-premium">
-            <strong class="tier-title"><span class="metal-text metal-gold">Premium €999/mese</span></strong><br>
-            <span>Video Illimitati + Ads + Social • Disdici quando vuoi</span>
+            <strong class="tier-title"><span class="metal-text metal-gold">Premium €999/mese</span></strong>
+            <span class="price-desc">Video Illimitati + Ads + Social • Disdici quando vuoi</span>
         </a>
     </div>
     <p class="section-note">
