@@ -16,6 +16,173 @@
 <meta property="og:url" content="https://elkstudiomarketing.com/">
 
 <link rel="stylesheet" href="style.css">
+
+<style>
+  /* Riquadro unico con voci separate e NESSUN effetto hover solo per Servizi, Perché sceglierci e FAQ */
+  #servizi .grid,
+  #why .grid,
+  #faq .grid {
+    display: grid !important;
+    gap: 0 !important;
+    width: 100% !important;
+    max-width: 1050px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: rgba(18, 18, 18, 0.92) !important;
+    border: 1px solid rgba(212, 175, 55, 0.28) !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+  }
+
+  #servizi .grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  #why .grid,
+  #faq .grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  #servizi .grid .card,
+  #why .grid .card,
+  #faq .grid .card {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: none !important;
+    filter: none !important;
+    outline: none !important;
+    cursor: default !important;
+    margin: 0 !important;
+    padding: 28px 24px !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    color: #ffffff !important;
+    font-size: 16px !important;
+    line-height: 1.45 !important;
+  }
+
+  #servizi .grid .card,
+  #why .grid .card {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  #faq .grid .card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    gap: 8px !important;
+  }
+
+  #faq .grid .card strong {
+    color: #d4af37 !important;
+    font-size: 16px !important;
+    margin: 0 !important;
+  }
+
+  #faq .grid .card p {
+    margin: 0 !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Linee interne di separazione (Desktop) */
+  #servizi .grid .card {
+    border-right: 1px solid rgba(212, 175, 55, 0.18) !important;
+  }
+  #servizi .grid .card:nth-child(3n) {
+    border-right: none !important;
+  }
+  #servizi .grid .card:nth-child(-n+3) {
+    border-bottom: 1px solid rgba(212, 175, 55, 0.18) !important;
+  }
+
+  #why .grid .card:nth-child(odd),
+  #faq .grid .card:nth-child(odd) {
+    border-right: 1px solid rgba(212, 175, 55, 0.18) !important;
+  }
+  #why .grid .card:nth-child(-n+2),
+  #faq .grid .card:nth-child(-n+4) {
+    border-bottom: 1px solid rgba(212, 175, 55, 0.18) !important;
+  }
+
+  /* Blocca qualsiasi movimento, luce o ombra al passaggio del mouse */
+  #servizi .grid .card:hover,
+  #servizi .grid .card:focus,
+  #servizi .grid .card:active,
+  #why .grid .card:hover,
+  #why .grid .card:focus,
+  #why .grid .card:active,
+  #faq .grid .card:hover,
+  #faq .grid .card:focus,
+  #faq .grid .card:active {
+    background: transparent !important;
+    border-color: rgba(212, 175, 55, 0.18) !important;
+    box-shadow: none !important;
+    transform: none !important;
+    filter: none !important;
+    cursor: default !important;
+  }
+
+  #servizi .grid .card::before,
+  #servizi .grid .card::after,
+  #why .grid .card::before,
+  #why .grid .card::after,
+  #faq .grid .card::before,
+  #faq .grid .card::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  /* Tablet: Servizi su 2 colonne */
+  @media (max-width: 900px) {
+    #servizi .grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+    #servizi .grid .card:nth-child(n) {
+      border-right: none !important;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18) !important;
+    }
+    #servizi .grid .card:nth-child(odd) {
+      border-right: 1px solid rgba(212, 175, 55, 0.18) !important;
+    }
+    #servizi .grid .card:nth-child(n+5) {
+      border-bottom: none !important;
+    }
+  }
+
+  /* Telefono: 1 colonna con righe separate dentro lo stesso riquadro */
+  @media (max-width: 640px) {
+    #servizi .grid,
+    #why .grid,
+    #faq .grid {
+      grid-template-columns: 1fr !important;
+    }
+    #servizi .grid .card:nth-child(n),
+    #why .grid .card:nth-child(n),
+    #faq .grid .card:nth-child(n) {
+      border-right: none !important;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18) !important;
+      padding: 20px 18px !important;
+    }
+    #servizi .grid .card:last-child,
+    #why .grid .card:last-child,
+    #faq .grid .card:last-child {
+      border-bottom: none !important;
+    }
+  }
+</style>
 </head>
 
 <body class="bg-sfondo4">
@@ -79,7 +246,7 @@
 </section>
 
 <!-- WHY -->
-<section class="why">
+<section id="why" class="why">
     <h2>Perché scegliere Qudmi Agency?</h2>
     <div class="grid">
         <div class="card">🎯 Specializzati in ristoranti e attività locali di Verona</div>
